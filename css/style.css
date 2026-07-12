@@ -1,0 +1,131 @@
+:root { 
+    --bg: #f5f7fa; 
+    --primary1: #4f46e5; 
+    --primary2: #2563eb; 
+    --white: #ffffff; 
+    --size: 150px; 
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 20px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Arial Bold", Arial;
+}
+
+/* El contenedor maneja exclusivamente el traslado horizontal y la sombra fija */
+.contenedor-movimiento {
+    position: relative; 
+    width: var(--size);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: animacionHorizontal 3s ease-in-out infinite;
+    will-change: transform;
+    
+    /* Preparamos la transición para cuando se pause */
+    transition: transform 1.2s ease-out;
+}
+
+/* La sombra se traslada con el contenedor, pero permanece en el suelo sin rotar */
+.contenedor-movimiento::after {
+    content: "";
+    position: absolute;
+    bottom: -35px; 
+    left: 10%;
+    width: 80%;
+    height: 16px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 75%);
+    z-index: -1; 
+    pointer-events: none; 
+}
+
+/* La tarjeta se encarga únicamente de girar y mutar su forma */
+.tarjeta {
+    position: relative; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(135deg, #f97316, #ec4899, #833bf6);
+    background-size: 300% 300%;
+    border-radius: 10%;
+    will-change: transform, border-radius;
+    transform-origin: center;
+    animation: rotacionSolo 3s ease-in-out infinite, gradiente 4s ease-in-out infinite;
+    
+    /* Preparamos la transición de suavizado */
+    transition: transform 1.2s ease-out, border-radius 1.2s ease-out;
+}
+
+
+.contenedor-movimiento.pausado {
+    animation-duration: 1.2s;
+    transition: transform 1.2s ease-out;
+}
+
+.contenedor-movimiento.pausado .tarjeta {
+    animation-duration: 1.2s, 1.2s;
+    transition: transform 1.2s ease-out, border-radius 1.2s ease-out;
+}
+
+.controles{
+    display: flex;
+    gap: 25px;
+    margin-top: 50px; /* Cambiado de 20% a un valor fijo para estabilidad */
+}
+
+/* BOTON PARA REPRODUCIR Y PAUSAR LA ANIMACION */
+.pausar-reproducir{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    aspect-ratio: 2 / 1;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary1), var(--primary2));
+    color: var(--white);
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px rgba(90, 90, 90, 0.247);
+    transition: transform 0.5s ease, box-shadow 0.18s ease;
+    user-select: none;
+}
+
+/* BOTON PARA REPRODUCIR Y PAUSAR | HOVER CLICK*/
+.pausar-reproducir:hover{
+    transform: scale(1.05);
+    outline: 2px solid rgba(26, 34, 194, 0.783); 
+    outline-offset: 2px;
+}
+
+/* ANIMACIONES SEPARADAS */
+
+/* Desplazamiento horizontal del bloque completo */
+@keyframes animacionHorizontal {
+    0%, 50%, 100% { transform: translatex(0px); }
+    25% { transform: translatex(-350px); }
+    75% { transform: translatex(350px); }
+}
+
+/* Rotación y cambio morfológico de la tarjeta */
+@keyframes rotacionSolo {
+    0%, 50%, 100% { transform: rotate(0deg); border-radius: 10%; }
+    25% { transform: rotate(-90deg); border-radius: 50%; }
+    75% { transform: rotate(90deg); border-radius: 50%; }
+}
+
+/* Transición fluida del fondo degradado */
+@keyframes gradiente{
+    0%{ background-position: 10% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 10% 50%; }
+}

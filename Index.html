@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Deslizador</title>
+        <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        
+        <!-- NUEVO: Contenedor que maneja el movimiento horizontal -->
+        <div class="contenedor-movimiento">
+            <div class="tarjeta" aria-hidden="false"></div>
+        </div>
+
+        <div class="controles">
+            <button class="pausar-reproducir" id="toggleBtn" aria-pressed="false" aria-label="Pausar reproducción">||</button>
+        </div>
+    </main>
+
+    <div class="caja"></div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
