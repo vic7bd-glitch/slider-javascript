@@ -208,7 +208,7 @@ body.mode-on .pausar-reproducir {
   transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Hover del botón en modo oscuro (corregido) */
+/* Hover del botón en modo oscuro*/
 body.mode-on .pausar-reproducir:hover {
   transform: scale(1.05);
   background: linear-gradient(135deg, #bae900, #60a5fa);
